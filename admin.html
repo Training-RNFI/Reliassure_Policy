@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Reliassure · Dashboard</title>
+<style>
+  :root{--blue:#1E5FCC;--navy:#0B1F45;--blue-l:#EAF1FD;--green:#16A34A;--green-l:#EEF9F1;--amber:#B45309;--amber-l:#FEF5E7;
+    --red:#C62828;--red-l:#FFF4F4;--ink:#14232B;--muted:#56656D;--line:#DDE5EE;--bg:#F4F7FB}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  [hidden]{display:none!important}
+  button,input,select{font:inherit;color:inherit}
+  .btn{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .btn:hover{border-color:#B9C7D8}
+  .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.go{background:var(--green);border-color:var(--green);color:#fff}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+  input,select{min-height:40px;padding:6px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(30,95,204,.15)}
+
+  .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+  .top-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+  .top img{width:130px;aspect-ratio:3.2;object-fit:cover;display:block}
+  .top h1{font-size:16px;margin:0;color:var(--navy);padding-left:12px;border-left:1px solid var(--line)}
+  .who{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+  .role{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--blue-l);color:var(--navy)}
+
+  .login{max-width:400px;margin:12vh auto;background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 6px 24px rgba(20,35,43,.07)}
+  .login img{width:160px;aspect-ratio:3.2;object-fit:cover;display:block;margin-bottom:14px}
+  .login h2{margin:0 0 4px;font-size:22px;color:var(--navy)}
+  .login p{margin:0 0 18px;color:var(--muted)}
+  .login label{display:block;font-weight:600;margin-bottom:6px}
+  .login input{width:100%;min-height:48px;margin-bottom:12px;font-size:17px}
+  .login .btn{width:100%;justify-content:center;min-height:48px;font-size:16px}
+  .err{color:var(--red);font-weight:600;font-size:14px;margin:0 0 10px}
+  .err:empty{display:none}
+  .linkbtn{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:10px 0;text-decoration:underline}
+
+  main{max-width:1240px;margin:0 auto;padding:18px 16px 40px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+  .kpi{background:#fff;border:2px solid transparent;border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(20,35,43,.05)}
+  .kpi b{display:block;font-size:26px;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}
+  .kpi span{font-size:13px;color:var(--muted);font-weight:600}
+  .kpi[aria-pressed=true]{border-color:var(--blue);background:#F5F8FE}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .bar .q{flex:1 1 220px}
+  .bar .sp{flex:1}
+  .count{color:var(--muted);font-size:14px;margin:0 0 8px}
+
+  .tbl{background:#fff;border-radius:14px;overflow:auto;box-shadow:0 1px 2px rgba(20,35,43,.05)}
+  table{width:100%;border-collapse:collapse;min-width:860px}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFBFD;position:sticky;top:0}
+  td{padding:11px 12px;border-bottom:1px solid #EEF2F6;vertical-align:top}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#F7FAFF}
+  td small{display:block;color:var(--muted)}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--navy)}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .s0{background:var(--blue-l);color:var(--navy)} .s1{background:var(--amber-l);color:var(--amber)}
+  .s2{background:var(--green-l);color:#12863C} .s3{background:var(--red-l);color:var(--red)}
+  .empty{padding:40px;text-align:center;color:var(--muted)}
+
+  dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;box-shadow:0 20px 60px rgba(11,31,69,.25)}
+  dialog::backdrop{background:rgba(11,31,69,.35)}
+  .dh{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+  .dh h3{margin:0;font-size:18px}
+  .dh .x{margin-left:auto;width:40px;height:40px;border:0;border-radius:10px;background:#F1F4F8;cursor:pointer;font-size:20px}
+  .db{padding:14px 18px 20px}
+  .db h4{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0}
+  dt{color:var(--muted)} dd{margin:0;font-weight:600;word-break:break-word}
+  .edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  .edit label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+  .edit select,.edit input{width:100%}
+  .edit .btn{grid-column:1/-1;justify-content:center}
+  .docs{display:grid;gap:8px}
+  .doc{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+  .doc span{flex:1;font-weight:600}
+  .ok{color:#12863C;font-weight:600;font-size:14px}
+
+  @media (max-width:760px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .kpis .kpi:first-child{grid-column:1/-1}
+    .top h1{display:none}
+    .who .nm{display:none}
+    table{min-width:0}
+    thead{display:none}
+    tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+    td{padding:0;border:0}
+    td.c-date,td.c-veh,td.c-state,td.c-pol{display:none}
+    td.c-ref{grid-column:1}
+    td.c-stage{grid-column:2;grid-row:1}
+    td.c-type,td.c-dealer{grid-column:1/-1}
+    dl{grid-template-columns:120px 1fr}
+    .edit{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<section class="login" id="login" hidden>
+  <img src="logo.webp" alt="Reliassure Insurance Brokers Pvt Ltd">
+  <h2>Dashboard sign-in</h2>
+  <form id="step1">
+    <p>Enter your work email. We'll send you a 6-digit code.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <p class="err" id="err1"></p>
+    <button class="btn pri" id="sendBtn">Send code</button>
+  </form>
+  <form id="step2" hidden>
+    <p id="sentTo"></p>
+    <label for="code">Code</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required>
+    <p class="err" id="err2"></p>
+    <button class="btn pri" id="verifyBtn">Sign in</button>
+    <button class="linkbtn" type="button" id="back">Use a different email</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <div class="top"><div class="top-in">
+    <img src="logo.webp" alt="Reliassure">
+    <h1>Submissions dashboard</h1>
+    <div class="who"><span class="nm" id="who"></span><span class="role" id="role"></span>
+      <button class="btn" id="logout">Sign out</button></div>
+  </div></div>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <div class="bar">
+      <input class="q" id="q" type="search" placeholder="Search reference, dealer, firm, vehicle, policy no.">
+      <select id="fType" aria-label="Type"><option value="">All types</option><option>New Policy</option><option>Renewal</option><option>Payment Proof</option></select>
+      <select id="fState" aria-label="State"><option value="">All states</option></select>
+      <input id="fFrom" type="date" aria-label="From date">
+      <input id="fTo" type="date" aria-label="To date">
+      <button class="btn" id="reload" title="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>Refresh</button>
+      <button class="btn go" id="xls"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>Download Excel</button>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="tbl"><table>
+      <thead><tr><th>Date</th><th>Reference</th><th>Type</th><th>Dealer / firm</th><th>Vehicle</th><th>State</th><th>Stage</th><th>Policy no.</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table><div class="empty" id="empty" hidden>No submissions match these filters.</div></div>
+  </main>
+</div>
+
+<dialog id="dlg">
+  <div class="dh"><h3 id="dRef"></h3><span id="dStage"></span><button class="x" id="dClose" aria-label="Close">×</button></div>
+  <div class="db">
+    <dl id="dInfo"></dl>
+    <div id="dAdmin" hidden>
+      <h4>Update</h4>
+      <form class="edit" id="dForm">
+        <div><label for="eStage">Stage</label><select id="eStage"></select></div>
+        <div><label for="ePolicy">Policy number (optional)</label><input id="ePolicy" maxlength="60"></div>
+        <button class="btn pri" id="eSave">Save</button>
+      </form>
+      <p class="ok" id="eMsg" role="status"></p>
+      <h4>Documents</h4>
+      <div class="docs" id="dDocs"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyopm8dFg_tyOqBMZIt9LmErL5K9FsgZqoLeeadXGp81Oh41ASUkEb9592bIw8_5RStAw/exec';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S = JSON.parse(sessionStorage.getItem('rel-dash') || 'null'); // {token, role, name}
+let data = {rows:[], stages:[], docs:[]}, stageF = '', cur = null;
+
+async function api(body){
+  const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)});
+  const res = await r.json();
+  if (res.error === 'auth') { signOut(); throw new Error('Your session ended. Please sign in again.'); }
+  if (!res.ok) throw new Error(res.error || 'Something went wrong');
+  return res;
+}
+
+// ---------- sign-in ----------
+$('#step1').onsubmit = async e => {
+  e.preventDefault(); const b = $('#sendBtn'); b.disabled = true; $('#err1').textContent = '';
+  try {
+    await api({action:'otp', email:$('#email').value});
+    $('#sentTo').textContent = `If ${$('#email').value} has access, a code is on its way. Check your inbox (and spam).`;
+    $('#step1').hidden = true; $('#step2').hidden = false; $('#code').focus();
+  } catch (x) { $('#err1').textContent = x.message; }
+  b.disabled = false;
+};
+$('#step2').onsubmit = async e => {
+  e.preventDefault(); const b = $('#verifyBtn'); b.disabled = true; $('#err2').textContent = '';
+  try {
+    const r = await api({action:'verify', email:$('#email').value, code:$('#code').value});
+    S = {token:r.token, role:r.role, name:r.name}; sessionStorage.setItem('rel-dash', JSON.stringify(S)); boot();
+  } catch (x) {
+    $('#err2').textContent = {wrong:'That code is not right. Try again.', expired:'The code has expired or was tried too often. Send a new one.', denied:'This email has no access.'}[x.message] || x.message;
+  }
+  b.disabled = false;
+};
+$('#back').onclick = () => { $('#step2').hidden = true; $('#step1').hidden = false; $('#code').value = ''; };
+$('#code').oninput = e => e.target.value = e.target.value.replace(/\D/g, '');
+function signOut(){ sessionStorage.removeItem('rel-dash'); S = null; $('#app').hidden = true; $('#login').hidden = false; }
+$('#logout').onclick = signOut;
+
+// ---------- data ----------
+async function boot(){
+  $('#login').hidden = true; $('#app').hidden = false;
+  $('#who').textContent = S.name; $('#role').textContent = S.role === 'admin' ? 'Admin' : 'MIS view';
+  await load();
+  const ref = decodeURIComponent(location.hash.slice(1));
+  if (ref) open(data.rows.find(r => r.Reference === ref));
+}
+async function load(){
+  $('#count').textContent = 'Loading…';
+  try { data = await api({action:'list', token:S.token}); }
+  catch (x) { $('#count').textContent = x.message; return; }
+  data.rows.sort((a, b) => b.Timestamp.localeCompare(a.Timestamp));
+  const states = [...new Set(data.rows.map(r => r.State).filter(Boolean))].sort();
+  $('#fState').innerHTML = '<option value="">All states</option>' + states.map(s => `<option>${esc(s)}</option>`).join('');
+  render();
+}
+$('#reload').onclick = load;
+
+const day = iso => iso ? new Date(iso).toLocaleDateString('en-CA', {timeZone:'Asia/Kolkata'}) : '';
+const when = iso => iso ? new Date(iso).toLocaleString('en-IN', {timeZone:'Asia/Kolkata', dateStyle:'medium', timeStyle:'short'}) : '';
+const pill = s => `<span class="pill s${Math.max(0, data.stages.indexOf(s))}">${esc(s)}</span>`;
+
+function filtered(withStage = true){
+  const q = $('#q').value.trim().toLowerCase(), ty = $('#fType').value, st = $('#fState').value, from = $('#fFrom').value, to = $('#fTo').value;
+  return data.rows.filter(r => (!ty || r.Type === ty) && (!st || r.State === st)
+    && (!from || day(r.Timestamp) >= from) && (!to || day(r.Timestamp) <= to)
+    && (!withStage || !stageF || r.Stage === stageF)
+    && (!q || [r.Reference, r['Dealer name'], r['Firm name'], r['Vehicle number'], r['Policy number'], r['Dealer mobile']].join(' ').toLowerCase().includes(q)));
+}
+function render(){
+  const base = filtered(false), list = filtered();
+  $('#kpis').innerHTML = [['', 'All'], ...data.stages.map(s => [s, s])].map(([v, l]) =>
+    `<button class="kpi" data-v="${esc(v)}" aria-pressed="${v === stageF}"><b>${v ? base.filter(r => r.Stage === v).length : base.length}</b><span>${esc(l)}</span></button>`).join('');
+  $('#rows').innerHTML = list.map((r, i) => `<tr data-i="${data.rows.indexOf(r)}" tabindex="0">
+    <td class="c-date">${esc(when(r.Timestamp))}</td><td class="c-ref"><span class="mono">${esc(r.Reference)}</span></td>
+    <td class="c-type">${esc(r.Type)}</td><td class="c-dealer">${esc(r['Dealer name'])}<small>${esc(r['Firm name'])}</small></td>
+    <td class="c-veh">${esc(r['Vehicle number'])}</td><td class="c-state">${esc(r.State)}</td>
+    <td class="c-stage">${pill(r.Stage)}</td><td class="c-pol">${esc(r['Policy number'])}</td></tr>`).join('');
+  $('#empty').hidden = list.length > 0;
+  $('#count').textContent = `${list.length} of ${data.rows.length} submissions`;
+}
+['#q', '#fType', '#fState', '#fFrom', '#fTo'].forEach(s => $(s).oninput = render);
+$('#kpis').onclick = e => { const k = e.target.closest('.kpi'); if (k) { stageF = k.dataset.v; render(); } };
+$('#rows').onclick = e => { const tr = e.target.closest('tr'); if (tr) open(data.rows[tr.dataset.i]); };
+$('#rows').onkeydown = e => { if (e.key === 'Enter') $('#rows').onclick(e); };
+
+// ---------- excel (CSV opens in Excel) ----------
+// shortcut: CSV, not .xlsx; Excel opens it directly. Switch to a real .xlsx library if formatting is needed.
+$('#xls').onclick = () => {
+  const list = filtered();
+  if (!list.length) return;
+  const cols = Object.keys(data.rows[0]);
+  const cell = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  const fmt = (k, v) => k === 'Timestamp' || k === 'Updated at' ? when(v) : (v ?? '');
+  // Leading tab keeps Excel from turning mobile/PIN/policy numbers into 9.88E+09.
+  const num = v => /^\d{6,}$/.test(v) ? '\t' + v : v;
+  const csv = [cols, ...list.map(r => cols.map(k => num(String(fmt(k, r[k])))))].map(r => r.map(cell).join(',')).join('\r\n');
+  save(new Blob(['﻿' + csv], {type:'text/csv'}), `reliassure-submissions-${day(new Date().toISOString())}.csv`);
+};
+function save(blob, name){
+  const a = Object.assign(document.createElement('a'), {href:URL.createObjectURL(blob), download:name});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+// ---------- detail ----------
+const SKIP = ['Reference', 'Stage', 'Folder', 'PAN card'];
+function open(r){
+  if (!r) return;
+  cur = r; history.replaceState(null, '', '#' + r.Reference);
+  $('#dRef').textContent = r.Reference; $('#dStage').innerHTML = pill(r.Stage);
+  $('#dInfo').innerHTML = Object.keys(r).filter(k => !SKIP.includes(k) && !data.docs.includes(k) && r[k])
+    .map(k => `<dt>${esc(k)}</dt><dd>${esc(/^(Timestamp|Updated at)$/.test(k) ? when(r[k]) : r[k])}</dd>`).join('');
+  $('#dAdmin').hidden = S.role !== 'admin';
+  if (S.role === 'admin') {
+    $('#eStage').innerHTML = data.stages.map(s => `<option ${s === r.Stage ? 'selected' : ''}>${esc(s)}</option>`).join('');
+    $('#ePolicy').value = r['Policy number'] || ''; $('#eMsg').textContent = '';
+    const docs = data.docs.filter(k => r[k]);
+    $('#dDocs').innerHTML = docs.map(k => `<div class="doc"><span>${esc(k === 'ID proof' && r['ID proof type'] ? r['ID proof type'] : k)}</span>
+      <button class="btn" data-doc="${esc(k)}">Download</button></div>`).join('')
+      + (docs.length > 1 ? '<button class="btn" id="dAll">Download all</button>' : '') || '<p>No documents.</p>';
+  }
+  $('#dlg').showModal();
+}
+$('#dClose').onclick = () => $('#dlg').close();
+$('#dlg').onclose = () => history.replaceState(null, '', location.pathname);
+$('#dlg').onclick = e => { if (e.target === $('#dlg')) $('#dlg').close(); };
+
+$('#dForm').onsubmit = async e => {
+  e.preventDefault(); const b = $('#eSave'); b.disabled = true; $('#eMsg').textContent = 'Saving…';
+  try {
+    await api({action:'update', token:S.token, ref:cur.Reference, stage:$('#eStage').value, policy:$('#ePolicy').value});
+    cur.Stage = $('#eStage').value; cur['Policy number'] = $('#ePolicy').value.trim();
+    $('#dStage').innerHTML = pill(cur.Stage); $('#eMsg').textContent = '✓ Saved'; render();
+  } catch (x) { $('#eMsg').textContent = x.message; }
+  b.disabled = false;
+};
+
+async function download(btn, doc){
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Downloading…';
+  try {
+    const f = await api({action:'file', token:S.token, ref:cur.Reference, doc});
+    const bytes = Uint8Array.from(atob(f.data), c => c.charCodeAt(0));
+    save(new Blob([bytes], {type:f.mime}), f.name);
+    btn.textContent = '✓ Downloaded';
+  } catch (x) { btn.textContent = 'Failed – retry'; }
+  btn.disabled = false; setTimeout(() => btn.textContent = label, 3000);
+}
+$('#dDocs').onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'dAll') { for (const d of $('#dDocs').querySelectorAll('[data-doc]')) await download(d, d.dataset.doc); }
+  else download(b, b.dataset.doc);
+};
+
+S ? boot() : ($('#login').hidden = false);
+</script>
+</body>
+</html>
