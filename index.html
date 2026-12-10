@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reliassure · Policy Documents</title>
+<meta name="theme-color" content="#FFFFFF">
+<style>
+  :root{
+    --teal:#1E5FCC; --teal-d:#0B1F45; --teal-l:#EAF1FD; --green:#16A34A; --green-d:#12863C; --green-l:#EEF9F1;
+    --ink:#14232B; --muted:#56656D; --line:#D5DFE3; --bg:#F4F7FB; --err:#C62828; --err-l:#FFF4F4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  [hidden]{display:none!important}
+
+  /* hero */
+  .hero{background:radial-gradient(60% 90% at 0% 0%,#E3ECFB 0%,transparent 60%),radial-gradient(50% 80% at 100% 100%,#E6F6EC 0%,transparent 60%),#fff;color:var(--teal-d);padding:14px 16px 72px;border-bottom:1px solid #E6ECF4}
+  .hero-in{max-width:720px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{display:block}
+  .logo img{width:168px;aspect-ratio:3.2;object-fit:cover;display:block}
+  .lang{display:flex;background:#EEF2F8;border-radius:999px;padding:3px}
+  .lang button{min-height:40px;min-width:48px;border:0;border-radius:999px;background:none;font:inherit;font-size:15px;font-weight:600;color:#4A5A78;cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--teal-d);color:#fff}
+  h1{font-size:30px;line-height:1.15;margin:24px 0 8px;letter-spacing:-.02em}
+  .hl{color:var(--teal)}
+  .hero p{margin:0;color:#4A5A78;font-size:16px;max-width:34em}
+
+  main{max-width:720px;margin:-52px auto 0;padding:0 16px}
+  .card{background:#fff;border-radius:18px;padding:20px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,35,43,.05),0 6px 20px rgba(20,35,43,.05)}
+  form{counter-reset:step}
+  .card h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 16px}
+  .card.num h2::before{counter-increment:step;content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-size:14px;display:grid;place-items:center}
+
+  /* request type */
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .types label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+  .types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .types .ti{width:44px;height:44px;border-radius:12px;background:var(--teal-l);display:grid;place-items:center}
+  .types svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.8}
+  .types label:has(input:checked){border-color:var(--teal);background:#F5F8FE;color:var(--teal-d)}
+  .types label:has(input:checked) .ti{background:var(--teal)}
+  .types label:has(input:checked) svg{stroke:#fff}
+  .types label:has(input:focus-visible){outline:3px solid #9DBBF0;outline-offset:2px}
+
+  /* fields */
+  .grid{display:grid;gap:16px}
+  .grid>*{min-width:0}
+  .f>label:not(.up),.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:7px}
+  .opt{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=tel],input[type=email]{width:100%;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#FBFCFD;color:var(--ink)}
+  input::placeholder{color:#93A2A9}
+  input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(30,95,204,.14)}
+  .f.bad input{border-color:var(--err);background:var(--err-l)}
+  .msg{display:none;color:var(--err);font-size:14px;margin-top:6px}
+  .f.bad .msg{display:block}
+  .upper{text-transform:uppercase}
+  .upper::placeholder{text-transform:none}
+
+  /* upload box */
+  .up{position:relative;display:flex;align-items:center;gap:14px;min-height:80px;padding:14px;border:2px dashed #A9C1EA;border-radius:14px;background:#F7FAFF;cursor:pointer;transition:border-color .15s,background .15s}
+  .up:not([data-s]):hover,.up.drag{border-color:var(--teal);background:var(--teal-l)}
+  .up:has(input:focus-visible){outline:3px solid #9DBBF0;outline-offset:2px}
+  .up input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .ic{position:relative;flex:none;width:52px;height:52px;border-radius:14px;background:var(--teal);display:grid;place-items:center}
+  .pv{display:grid;place-items:center;width:100%;height:100%;border-radius:14px;overflow:hidden}
+  .pv img{width:100%;height:100%;object-fit:cover}
+  .pv svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2}
+  .txt{flex:1;min-width:0}
+  .nm,.st{display:block}
+  .nm{font-size:16px;font-weight:700;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st{font-size:13px;color:var(--muted);margin-top:2px}
+  .bar{display:none;height:6px;background:#DFE7F3;border-radius:6px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .2s}
+  .cta{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--teal);color:#fff;font-size:15px;font-weight:700}
+  .tick{display:none;position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--green);border:2.5px solid #fff;place-items:center}
+  .tick svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:3.5}
+
+  .up[data-s]{border-style:solid}
+  .up[data-s] .nm{color:var(--ink)}
+  .up[data-s] .ic{background:var(--teal-l)}
+  .up[data-s] .pv svg{stroke:var(--teal)}
+  .up[data-s=busy]{border-color:var(--teal);background:#fff;cursor:progress}
+  .up[data-s=busy] .bar{display:block}
+  .up[data-s=busy] .cta{display:none}
+  .up[data-s=done]{border-color:#8FD3A6;background:var(--green-l)}
+  .up[data-s=done] .tick{display:grid}
+  .up[data-s=done] .st{color:var(--green-d);font-weight:600}
+  .up[data-s=done] .cta,.up[data-s=fail] .cta{background:#fff;color:var(--teal-d);border:1.5px solid var(--line)}
+  .up[data-s=fail]{border-color:var(--err);background:var(--err-l)}
+  .up[data-s=fail] .st{color:var(--err);font-weight:600}
+  .f.bad .up{border-color:var(--err);background:var(--err-l)}
+
+  /* bottom bar */
+  .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+  .dock-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .prog{flex:1;min-width:0;font-size:14px;color:var(--muted)}
+  .prog b{color:var(--ink)}
+  .prog .pb{height:6px;background:#E2EAEE;border-radius:6px;margin-top:6px;overflow:hidden}
+  .prog .pb i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+  .submit{flex:none;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 4px 12px rgba(22,163,74,.3)}
+  .submit:disabled{opacity:.6;cursor:default}
+  .submit:not(:disabled):active{background:var(--green-d)}
+  .note{max-width:720px;margin:0 auto 8px;font-size:14px;color:var(--err);font-weight:600}
+  .note:empty{display:none}
+
+  .hp{position:absolute;left:-9999px}
+  .done{text-align:center;padding:36px 20px}
+  .done .big{width:72px;height:72px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto 14px}
+  .done .big svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:3}
+  .done h2{display:block;font-size:24px;margin:0 0 6px}
+  .done p{color:var(--muted);margin:0}
+  .ref{display:inline-block;font:700 24px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--teal-d);background:var(--teal-l);padding:12px 16px;border-radius:12px;margin:10px 0 14px;letter-spacing:.05em}
+  .link{background:none;border:0;color:var(--teal);font:inherit;font-weight:600;min-height:44px;margin-top:10px;cursor:pointer;text-decoration:underline}
+
+  @media (min-width:600px){
+    .two{grid-template-columns:1fr 1fr}
+    .hero{padding:20px 24px 84px}
+    h1{font-size:34px}
+  }
+  @media (max-width:380px){
+    .logo img{width:132px}
+    .types label{font-size:14px}
+    .cta{padding:0 12px}
+    .submit{padding:0 18px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-in">
+  <header>
+    <span class="logo"><img src="logo.webp" alt="Reliassure Insurance Brokers Pvt Ltd" width="168" height="53"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिं</button>
+    </div>
+  </header>
+  <h1><span data-t="title1">Submit</span> <span class="hl" data-t="title2">policy documents</span></h1>
+  <p data-t="subtitle">Choose the request type, fill in the details and upload clear photos or PDFs.</p>
+</div></div>
+
+<main>
+<form id="form" novalidate>
+  <section class="card num">
+    <h2 data-t="reqType">What do you want to submit?</h2>
+    <div class="types" role="radiogroup">
+      <label><input type="radio" name="type" value="New Policy" checked>
+        <span class="ti"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M12 10v6M9 13h6"/></svg></span><span data-t="tNew">New policy</span></label>
+      <label><input type="radio" name="type" value="Renewal">
+        <span class="ti"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></span><span data-t="tRen">Renewal</span></label>
+      <label><input type="radio" name="type" value="Payment Proof">
+        <span class="ti"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg></span><span data-t="tPay">Payment proof</span></label>
+    </div>
+  </section>
+
+  <section class="card num">
+    <h2 data-t="dealer">Dealer details</h2>
+    <div class="grid">
+      <div class="grid two">
+        <div class="f"><label for="dealerName" data-t="dealerName">Dealer name</label>
+          <input type="text" id="dealerName" name="dealerName" autocomplete="name" required>
+          <div class="msg" data-t="req">Required</div></div>
+        <div class="f"><label for="firmName" data-t="firmName">Firm name</label>
+          <input type="text" id="firmName" name="firmName" autocomplete="organization" required>
+          <div class="msg" data-t="req">Required</div></div>
+      </div>
+      <div class="grid two">
+        <div class="f"><label for="dealerMobile" data-t="dealerMobile">Dealer mobile number</label>
+          <input type="tel" id="dealerMobile" name="dealerMobile" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel-national" placeholder="10 digits" required>
+          <div class="msg" data-t="badMobile">Enter a 10-digit mobile number</div></div>
+        <div class="f"><label for="pin" data-t="pin">PIN code</label>
+          <input type="tel" id="pin" name="pin" inputmode="numeric" maxlength="6" pattern="[1-9][0-9]{5}" autocomplete="postal-code" placeholder="6 digits" required>
+          <div class="msg" data-t="badPin">Enter a 6-digit PIN code</div></div>
+      </div>
+      <div class="f"><label for="vehicle" data-t="vehicle">Vehicle number</label>
+        <input type="text" id="vehicle" name="vehicle" class="upper" autocapitalize="characters" placeholder="e.g. MH12AB1234" pattern="[A-Za-z0-9 -]{6,13}" required>
+        <div class="msg" data-t="badVehicle">Enter the vehicle number</div></div>
+    </div>
+  </section>
+
+  <section class="card num" data-for="New Policy,Renewal">
+    <h2 data-t="docs">Upload documents</h2>
+    <div class="grid">
+      <div class="f" data-for="New Policy"><span class="lbl" data-t="invoice">Invoice copy</span>
+        <label class="up" data-key="invoice"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      <div class="f" data-for="Renewal"><span class="lbl" data-t="rc">RC (registration certificate) copy</span>
+        <label class="up" data-key="rc"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      <div class="f" data-for="Renewal"><span class="lbl" data-t="prev">Previous policy copy</span>
+        <label class="up" data-key="prevPolicy"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      <div class="grid">
+        <div class="f"><span class="lbl" data-t="aFront">Aadhaar card – front</span>
+          <label class="up" data-key="aadhaarFront"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+          <div class="msg" data-t="reqUp">Please upload this document</div></div>
+        <div class="f"><span class="lbl" data-t="aBack">Aadhaar card – back</span>
+          <label class="up" data-key="aadhaarBack"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+          <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      </div>
+      <div class="f"><span class="lbl" data-t="pan">PAN card</span>
+        <label class="up" data-key="pan"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+    </div>
+  </section>
+
+  <section class="card num" data-for="New Policy,Renewal">
+    <h2 data-t="customer">Customer contact</h2>
+    <div class="grid two">
+      <div class="f"><label for="email" data-t="email">Email ID</label>
+        <input type="email" id="email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        <div class="msg" data-t="badEmail">Enter a valid email ID</div></div>
+      <div class="f"><label for="contact" data-t="contact">Contact number</label>
+        <input type="tel" id="contact" name="contact" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10 digits" required>
+        <div class="msg" data-t="badMobile">Enter a 10-digit mobile number</div></div>
+    </div>
+  </section>
+
+  <section class="card num" data-for="Payment Proof">
+    <h2 data-t="payment">Payment details</h2>
+    <div class="grid">
+      <div class="f"><span class="lbl" data-t="shot">Payment screenshot</span>
+        <label class="up" data-key="paymentShot"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      <div class="f"><label for="utr"><span data-t="utr">UTR / transaction number</span> <span class="opt" data-t="optional">(optional)</span></label>
+        <input type="text" id="utr" name="utr" class="upper" autocapitalize="characters"></div>
+    </div>
+  </section>
+
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <div class="dock">
+    <p class="note" id="note" role="status" aria-live="polite"></p>
+    <div class="dock-in">
+      <div class="prog"><span id="progTxt"><b>0 of 4</b> documents uploaded</span><div class="pb"><i id="progBar"></i></div></div>
+      <button class="submit" type="submit" id="submitBtn" data-t="submit">Submit</button>
+    </div>
+  </div>
+</form>
+
+<section class="card done" id="done" hidden>
+  <div class="big"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
+  <h2 data-t="thanks">Submitted successfully</h2>
+  <p data-t="refIs">Your reference number</p>
+  <div class="ref" id="refNo"></div>
+  <p data-t="keepRef">Please keep this number for follow-up.</p>
+  <button class="link" type="button" id="again" data-t="again">Submit another</button>
+</section>
+</main>
+
+<script>
+// Paste the Apps Script web app URL here after deploying (see SETUP.md).
+const API_URL = 'https://script.google.com/macros/s/AKfycbyopm8dFg_tyOqBMZIt9LmErL5K9FsgZqoLeeadXGp81Oh41ASUkEb9592bIw8_5RStAw/exec';
+const MAX = 10 * 1024 * 1024;
+const PDF_ICON = '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>';
+
+const T = {
+  title1:'पॉलिसी दस्तावेज़', title2:'जमा करें', subtitle:'अनुरोध का प्रकार चुनें, विवरण भरें और साफ़ फ़ोटो या PDF अपलोड करें।',
+  reqType:'आप क्या जमा करना चाहते हैं?', tNew:'नई पॉलिसी', tRen:'रिन्यूअल', tPay:'भुगतान प्रमाण',
+  dealer:'डीलर विवरण', dealerName:'डीलर का नाम', firmName:'फ़र्म का नाम', dealerMobile:'डीलर मोबाइल नंबर', pin:'पिन कोड', vehicle:'वाहन नंबर',
+  docs:'दस्तावेज़ अपलोड करें', invoice:'इनवॉइस कॉपी', rc:'RC (रजिस्ट्रेशन सर्टिफ़िकेट) कॉपी', prev:'पिछली पॉलिसी कॉपी',
+  aFront:'आधार कार्ड – आगे', aBack:'आधार कार्ड – पीछे', pan:'पैन कार्ड',
+  customer:'ग्राहक संपर्क', email:'ईमेल आईडी', contact:'संपर्क नंबर',
+  payment:'भुगतान विवरण', shot:'भुगतान स्क्रीनशॉट', utr:'UTR / ट्रांज़ैक्शन नंबर', optional:'(वैकल्पिक)',
+  submit:'जमा करें', req:'यह आवश्यक है', reqUp:'कृपया यह दस्तावेज़ अपलोड करें',
+  badMobile:'10 अंकों का मोबाइल नंबर डालें', badPin:'6 अंकों का पिन कोड डालें', badVehicle:'वाहन नंबर डालें', badEmail:'सही ईमेल आईडी डालें',
+  tapUpload:'अपलोड करने के लिए टैप करें', hint:'फ़ोटो या PDF · अधिकतम 10 MB', upload:'अपलोड', change:'बदलें', retry:'फिर से',
+  uploading:'अपलोड हो रहा है', uploaded:'✓ अपलोड सफल', failed:'अपलोड नहीं हुआ', tooBig:'फ़ाइल 10 MB से बड़ी है', badType:'केवल फ़ोटो या PDF',
+  docsDone:'{n} / {t} दस्तावेज़ अपलोड हुए',
+  waitUploads:'अपलोड पूरे होने तक रुकें…', fixErrors:'लाल रंग वाले फ़ील्ड ठीक करें', sending:'जमा हो रहा है…', sendFail:'जमा नहीं हुआ। इंटरनेट जाँचें और फिर से कोशिश करें।',
+  thanks:'सफलतापूर्वक जमा हुआ', refIs:'आपका रेफ़रेंस नंबर', keepRef:'आगे के लिए यह नंबर संभाल कर रखें।', again:'एक और जमा करें'
+};
+const EN = {tapUpload:'Tap to upload', hint:'Photo or PDF · max 10 MB', upload:'Upload', change:'Change', retry:'Retry',
+  uploading:'Uploading', uploaded:'✓ Upload successful', failed:'Upload failed', tooBig:'File is larger than 10 MB', badType:'Only photos or PDF',
+  docsDone:'{n} of {t} documents uploaded',
+  waitUploads:'Please wait for uploads to finish…', fixErrors:'Please fix the fields marked in red', sending:'Submitting…',
+  sendFail:'Could not submit. Check your internet and try again.'};
+document.querySelectorAll('[data-t]').forEach(el => EN[el.dataset.t] ??= el.textContent);
+let lang = localStorage.getItem('lang') || 'en';
+const t = k => (lang === 'hi' && T[k]) || EN[k] || k;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const form = $('#form'), note = $('#note'), started = Date.now();
+const files = {};   // key -> {id} once uploaded, {busy, token} while uploading
+const visible = el => !el.closest('[hidden]');
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $$('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  $$('.up').forEach(paint);
+  progress();
+}
+$$('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('lang', lang); applyLang(); });
+
+const type = () => form.type.value;
+function applyType(){
+  $$('[data-for]').forEach(s => s.hidden = !s.dataset.for.split(',').includes(type()));
+  note.textContent = '';
+  progress();
+}
+form.addEventListener('change', e => { if (e.target.name === 'type') applyType(); });
+
+function progress(){
+  const ups = $$('.up').filter(visible), n = ups.filter(u => files[u.dataset.key]?.id).length;
+  $('#progTxt').innerHTML = t('docsDone').replace('{n}', `<b>${n}`).replace('{t}', `${ups.length}</b>`);
+  $('#progBar').style.width = (n / ups.length * 100) + '%';
+}
+
+// ---------- uploads ----------
+const size = b => b < 1e6 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+function paint(u){
+  const s = u.dataset.s, st = u.querySelector('.st');
+  u.querySelector('.nm').textContent = s ? u._name : t('tapUpload');
+  if (!s) st.textContent = t('hint');
+  else if (s === 'done') st.textContent = `${t('uploaded')} · ${size(u._file.size)}`;
+  else if (s === 'fail') st.textContent = t(u._err);
+  u.querySelector('.cta').textContent = t(!s ? 'upload' : s === 'fail' && u._err === 'failed' ? 'retry' : 'change');
+}
+$$('.up').forEach(u => {
+  const inp = u.querySelector('input');
+  inp.setAttribute('aria-label', u.previousElementSibling.textContent);
+  // The box is a <label>, so a tap opens the file picker natively. Only "Retry" needs JS.
+  u.addEventListener('click', e => {
+    if (u.dataset.s === 'fail' && u._err === 'failed' && e.target.closest('.cta')) { e.preventDefault(); start(u, u._file); }
+  });
+  inp.onchange = () => { if (inp.files[0]) start(u, inp.files[0]); inp.value = ''; };
+  u.ondragover = e => { e.preventDefault(); u.classList.add('drag'); };
+  u.ondragleave = () => u.classList.remove('drag');
+  u.ondrop = e => { e.preventDefault(); u.classList.remove('drag'); if (e.dataTransfer.files[0]) start(u, e.dataTransfer.files[0]); };
+});
+
+async function start(u, file){
+  const key = u.dataset.key, pv = u.querySelector('.pv');
+  u.closest('.f').classList.remove('bad');
+  u._err = null; u._name = file.name;
+  pv.innerHTML = PDF_ICON;
+  if (!/^image\/|^application\/pdf$/.test(file.type)) return fail(u, 'badType');
+  file = await shrink(file);
+  if (file.size > MAX) return fail(u, 'tooBig');
+  u._file = file;
+  const token = {};  // so a "Change" mid-upload discards the older upload's result
+  files[key] = {busy:true, token};
+  u.dataset.s = 'busy'; paint(u); progress();
+  if (file.type.startsWith('image/')) pv.innerHTML = `<img alt="" src="${URL.createObjectURL(file)}">`;
+  const bar = u.querySelector('.bar i'), st = u.querySelector('.st');
+  bar.style.width = '0'; st.textContent = t('uploading') + ' 0%';
+  try {
+    const data = await b64(file);
+    const res = await post({action:'upload', name:`${key}_${file.name}`, mime:file.type, data}, p => {
+      const pc = Math.round(p * 100); bar.style.width = pc + '%'; st.textContent = `${t('uploading')} ${pc}%`;
+    });
+    if (files[key]?.token !== token) return;
+    if (!res.ok) throw 0;
+    files[key] = {id:res.id};
+    u.dataset.s = 'done'; paint(u); progress();
+  } catch { if (files[key]?.token === token) fail(u, 'failed'); }
+}
+function fail(u, err){ delete files[u.dataset.key]; u._err = err; u.dataset.s = 'fail'; paint(u); progress(); }
+
+// Resize big photos on the phone so uploads are quick on mobile data.
+async function shrink(file){
+  if (!file.type.startsWith('image/') || file.size < 400e3 || file.type === 'image/gif') return file;
+  try {
+    // 1600 px on the long side keeps Aadhaar/PAN/RC text sharp; typically 150-400 KB.
+    const img = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = Object.assign(document.createElement('canvas'), {width:img.width * k | 0, height:img.height * k | 0});
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); // transparent PNGs would turn black in JPEG
+    g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .78));
+    return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'}) : file;
+  } catch { return file; }
+}
+const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+
+// text/plain avoids a CORS preflight, which Apps Script cannot answer.
+function post(body, onProgress){
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest();
+    x.open('POST', API_URL);
+    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+    x.timeout = 120000;
+    if (onProgress) x.upload.onprogress = e => e.lengthComputable && onProgress(e.loaded / e.total * .95);
+    x.onload = () => { try { ok(JSON.parse(x.responseText)); } catch { no(); } };
+    x.onerror = x.ontimeout = no;
+    x.send(JSON.stringify(body));
+  });
+}
+
+// ---------- validation & submit ----------
+$$('input[pattern],input[required]').forEach(i => i.addEventListener('blur', () => i.value && check(i)));
+$$('input[inputmode=numeric]').forEach(i => i.addEventListener('input', () => i.value = i.value.replace(/\D/g, '')));
+function check(i){ const ok = i.checkValidity() && i.value.trim(); i.closest('.f').classList.toggle('bad', !ok); return !!ok; }
+
+form.onsubmit = async e => {
+  e.preventDefault();
+  const inputs = $$('#form input[required], #form input[pattern]').filter(visible);
+  let ok = inputs.map(check).every(Boolean);
+  const ups = $$('.up').filter(visible);
+  if (ups.some(u => files[u.dataset.key]?.busy)) { note.textContent = t('waitUploads'); return; }
+  ups.forEach(u => { const has = files[u.dataset.key]?.id; u.closest('.f').classList.toggle('bad', !has); ok = ok && !!has; });
+  if (!ok) { note.textContent = t('fixErrors'); $('.f.bad')?.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+  const fields = {};
+  inputs.concat($$('#utr').filter(visible)).forEach(i => fields[i.name] = i.classList.contains('upper') ? i.value.trim().toUpperCase() : i.value.trim());
+  const docs = {}; ups.forEach(u => docs[u.dataset.key] = files[u.dataset.key].id);
+
+  const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = t('sending'); note.textContent = '';
+  try {
+    const res = await post({action:'submit', type:type(), fields, files:docs, website:form.website.value, ms:Date.now() - started});
+    if (!res.ok) throw 0;
+    $('#refNo').textContent = res.ref;
+    form.hidden = true; $('#done').hidden = false; scrollTo(0, 0);
+  } catch { note.textContent = t('sendFail'); }
+  btn.disabled = false; btn.textContent = t('submit');
+};
+$('#again').onclick = () => location.reload();
+
+applyType(); applyLang();
+</script>
+</body>
+</html>
