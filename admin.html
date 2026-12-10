@@ -258,7 +258,8 @@ $('#xls').onclick = () => {
   const list = filtered();
   if (!list.length) return;
   const cols = Object.keys(data.rows[0]);
-  const cell = v => /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+  // A dealer could type =HYPERLINK(...) etc.; the leading ' stops Excel running it as a formula.
+  const cell = v => { v = /^[=+\-@]/.test(v) ? "'" + v : v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   const fmt = (k, v) => k === 'Timestamp' || k === 'Updated at' ? when(v) : (v ?? '');
   // Leading tab keeps Excel from turning mobile/PIN/policy numbers into 9.88E+09.
   const num = v => /^\d{6,}$/.test(v) ? '\t' + v : v;
