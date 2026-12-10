@@ -378,17 +378,16 @@ async function shrink(file){
 const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
 
 // text/plain avoids a CORS preflight, which Apps Script cannot answer.
-function post(body, onProgress){
-  return new Promise((ok, no) => {
-    const x = new XMLHttpRequest();
-    x.open('POST', API_URL);
-    x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
-    x.timeout = 120000;
-    if (onProgress) x.upload.onprogress = e => e.lengthComputable && onProgress(e.loaded / e.total * .95);
-    x.onload = () => { try { ok(JSON.parse(x.responseText)); } catch { no(); } };
-    x.onerror = x.ontimeout = no;
-    x.send(JSON.stringify(body));
-  });
+// shortcut: progress is estimated, because listening to real upload progress triggers the same preflight.
+async function post(body, onProgress){
+  const data = JSON.stringify(body), start = Date.now(), est = 800 + data.length / 150; // ~150 KB/s mobile upload
+  const tick = onProgress && setInterval(() => onProgress(Math.min(.92, 1 - Math.exp(-(Date.now() - start) / est * 1.5))), 120);
+  try {
+    const r = await fetch(API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:data, signal:AbortSignal.timeout(120000)});
+    const res = await r.json();
+    onProgress?.(1);
+    return res;
+  } finally { clearInterval(tick); }
 }
 
 // ---------- validation & submit ----------
