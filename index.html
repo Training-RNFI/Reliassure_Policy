@@ -92,6 +92,11 @@
   .up[data-s=fail]{border-color:var(--err);background:var(--err-l)}
   .up[data-s=fail] .st{color:var(--err);font-weight:600}
   .f.bad .up{border-color:var(--err);background:var(--err-l)}
+  .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;background:#fff}
+  .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .seg label:has(input:checked){border-color:var(--teal);background:var(--teal-l);color:var(--teal-d)}
+  .seg label:has(input:focus-visible){outline:3px solid #9DBBF0;outline-offset:2px}
 
   /* bottom bar */
   .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
@@ -201,8 +206,13 @@
           <label class="up" data-key="aadhaarBack"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
           <div class="msg" data-t="reqUp">Please upload this document</div></div>
       </div>
-      <div class="f"><span class="lbl" data-t="pan">PAN card</span>
-        <label class="up" data-key="pan"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+      <div class="f"><span class="lbl" data-t="idProof">ID proof (any one)</span>
+        <div class="seg" role="radiogroup" aria-label="ID proof type">
+          <label><input type="radio" name="idType" value="PAN card" checked><span data-t="idPan">PAN card</span></label>
+          <label><input type="radio" name="idType" value="Driving licence"><span data-t="idDl">Driving licence</span></label>
+          <label><input type="radio" name="idType" value="Voter ID card"><span data-t="idVoter">Voter ID card</span></label>
+        </div>
+        <label class="up" data-key="idProof"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
         <div class="msg" data-t="reqUp">Please upload this document</div></div>
     </div>
   </section>
@@ -262,7 +272,7 @@ const T = {
   reqType:'आप क्या जमा करना चाहते हैं?', tNew:'नई पॉलिसी', tRen:'रिन्यूअल', tPay:'भुगतान प्रमाण',
   dealer:'डीलर विवरण', dealerName:'डीलर का नाम', firmName:'फ़र्म का नाम', dealerMobile:'डीलर मोबाइल नंबर', pin:'पिन कोड', vehicle:'वाहन नंबर',
   docs:'दस्तावेज़ अपलोड करें', invoice:'इनवॉइस कॉपी', rc:'RC (रजिस्ट्रेशन सर्टिफ़िकेट) कॉपी', prev:'पिछली पॉलिसी कॉपी',
-  aFront:'आधार कार्ड – आगे', aBack:'आधार कार्ड – पीछे', pan:'पैन कार्ड',
+  aFront:'आधार कार्ड – आगे', aBack:'आधार कार्ड – पीछे', idProof:'पहचान पत्र (कोई एक)', idPan:'पैन कार्ड', idDl:'ड्राइविंग लाइसेंस', idVoter:'वोटर आईडी कार्ड',
   customer:'ग्राहक संपर्क', email:'ईमेल आईडी', contact:'संपर्क नंबर',
   payment:'भुगतान विवरण', shot:'भुगतान स्क्रीनशॉट', utr:'UTR / ट्रांज़ैक्शन नंबर', optional:'(वैकल्पिक)',
   submit:'जमा करें', req:'यह आवश्यक है', reqUp:'कृपया यह दस्तावेज़ अपलोड करें',
@@ -322,7 +332,7 @@ function paint(u){
 }
 $$('.up').forEach(u => {
   const inp = u.querySelector('input');
-  inp.setAttribute('aria-label', u.previousElementSibling.textContent);
+  inp.setAttribute('aria-label', u.closest('.f').querySelector('.lbl').textContent);
   // The box is a <label>, so a tap opens the file picker natively. Only "Retry" needs JS.
   u.addEventListener('click', e => {
     if (u.dataset.s === 'fail' && u._err === 'failed' && e.target.closest('.cta')) { e.preventDefault(); start(u, u._file); }
@@ -406,6 +416,7 @@ form.onsubmit = async e => {
 
   const fields = {};
   inputs.concat($$('#utr').filter(visible)).forEach(i => fields[i.name] = i.classList.contains('upper') ? i.value.trim().toUpperCase() : i.value.trim());
+  if (type() !== 'Payment Proof') fields.idType = form.idType.value;
   const docs = {}; ups.forEach(u => docs[u.dataset.key] = files[u.dataset.key].id);
 
   const btn = $('#submitBtn'); btn.disabled = true; btn.textContent = t('sending'); note.textContent = '';
