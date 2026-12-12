@@ -187,10 +187,13 @@
   </section>
 
   <section class="card num" data-for="New Policy,Renewal">
-    <h2 data-t="docs">Upload documents</h2>
+    <h2 data-t="docs">Upload customer documents</h2>
     <div class="grid">
       <div class="f" data-for="New Policy"><span class="lbl" data-t="invoice">Invoice copy</span>
         <label class="up" data-key="invoice"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
+        <div class="msg" data-t="reqUp">Please upload this document</div></div>
+      <div class="f" data-for="New Policy"><span class="lbl" data-t="form22">Form 22</span>
+        <label class="up" data-key="form22"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
         <div class="msg" data-t="reqUp">Please upload this document</div></div>
       <div class="f" data-for="Renewal"><span class="lbl" data-t="rc">RC (registration certificate) copy</span>
         <label class="up" data-key="rc"><input type="file" accept="image/*,application/pdf"><span class="ic"><span class="pv"><svg viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span></span><span class="txt"><span class="nm">Tap to upload</span><span class="st">Photo or PDF · max 10 MB</span><span class="bar"><i></i></span></span><span class="cta">Upload</span></label>
@@ -271,7 +274,7 @@ const T = {
   title1:'पॉलिसी दस्तावेज़', title2:'जमा करें', subtitle:'अनुरोध का प्रकार चुनें, विवरण भरें और साफ़ फ़ोटो या PDF अपलोड करें।',
   reqType:'आप क्या जमा करना चाहते हैं?', tNew:'नई पॉलिसी', tRen:'रिन्यूअल', tPay:'भुगतान प्रमाण',
   dealer:'डीलर विवरण', dealerName:'डीलर का नाम', firmName:'फ़र्म का नाम', dealerMobile:'डीलर मोबाइल नंबर', pin:'पिन कोड', vehicle:'वाहन नंबर',
-  docs:'दस्तावेज़ अपलोड करें', invoice:'इनवॉइस कॉपी', rc:'RC (रजिस्ट्रेशन सर्टिफ़िकेट) कॉपी', prev:'पिछली पॉलिसी कॉपी',
+  docs:'ग्राहक के दस्तावेज़ अपलोड करें', invoice:'इनवॉइस कॉपी', form22:'फ़ॉर्म 22', rc:'RC (रजिस्ट्रेशन सर्टिफ़िकेट) कॉपी', prev:'पिछली पॉलिसी कॉपी',
   aFront:'आधार कार्ड – आगे', aBack:'आधार कार्ड – पीछे', idProof:'पहचान पत्र (कोई एक)', idPan:'पैन कार्ड', idDl:'ड्राइविंग लाइसेंस', idVoter:'वोटर आईडी कार्ड',
   customer:'ग्राहक संपर्क', email:'ईमेल आईडी', contact:'संपर्क नंबर',
   payment:'भुगतान विवरण', shot:'भुगतान स्क्रीनशॉट', utr:'UTR / ट्रांज़ैक्शन नंबर', optional:'(वैकल्पिक)',
